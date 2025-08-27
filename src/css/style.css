@@ -1,0 +1,411 @@
+.body {
+    background-color: #9f764e;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction:column;
+    box-sizing:border-box;
+    overflow: hidden;
+}
+
+.container1 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.container2 {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 1vw;
+    width: 100%;
+    box-sizing: border-box;
+}
+.container3 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+#tile-overlay-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* allows clicks to go through */
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000; /* make sure it's above everything else */
+}
+
+.computer-info, .player-info {
+    margin: 0 5vw;
+    width: 5vw;
+    /* height: 8vh; */
+    display: flex;
+    flex-direction: column;
+}
+.computer-info p, .player-info p {
+    text-align: center;
+    margin: 0;
+}
+
+.computer-info div, .player-info div, .pouch div {
+    text-align: center;
+}
+.computer-info img, .player-info img, .pouch img {
+    height: 25px;
+}
+.computer-rack, .player-rack {
+    /*
+    min-height: 60px;
+    height: 8.5vh;*/
+    background-color: #9f764e;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: row;
+    padding: 10px 15px;
+}
+
+.player-rack {
+    flex-wrap: wrap;
+    max-width: 68vw;
+}
+
+
+.groups, .runs {
+    height: 70vh;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-width: 200px;
+}
+
+.group, .run {
+    height: 8vh;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 0.05vh;
+    position: relative;
+}
+
+@media (min-width: 1199px) {
+    .groups,
+    .runs {
+        padding: 1vh 2vw;
+        gap: 1vh;
+    }
+}
+
+.tile {
+    width: clamp(20px, 5vw, 40px); /* Responsive */
+    height: clamp(30px, 7vw, 60px);
+    flex-shrink: 1;
+    margin: 5px;
+    border-radius: 5px;
+    background-image: url("../images/tileBack.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.25;
+    box-shadow: 0.5px 1px 2px rgba(0, 0, 0, .5);
+
+}
+
+.highlight, .computer {
+    opacity: 1;
+    
+}
+
+.highlight:hover {
+    /* opacity: 0.1; */
+    transform: translate(0px, -3px);
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, .5);
+    /* cursor: move; */
+    cursor: pointer;
+}
+
+/* GameEndScreen.css */
+.game-end-screen {
+    position: fixed;
+    height: 60vh;
+    width: 60vw;
+    top: 20vh;
+    left: 20vw;
+    background-color: burlywood; /* Default background */
+    border-radius: 15px;
+    text-align: center;
+    display: flex; /* Use flexbox for vertical centering of content */
+    flex-direction: column;
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+    padding: 20px; /* Add some padding */
+    box-sizing: border-box; /* Include padding in width/height */
+    color: #333; /* Default text color */
+    font-family: sans-serif; /* A more readable font */
+}
+
+/* Specific styles for win screen */
+.win-screen {
+    background-color: #d4edda; /* Light green */
+    border: 2px solid #28a745; /* Darker green border */
+    color: #155724; /* Dark green text */
+}
+
+/* Specific styles for lose screen */
+.lose-screen {
+    background-color: #f8d7da; /* Light red */
+    border: 2px solid #dc3545; /* Darker red border */
+    color: #721c24; /* Dark red text */
+}
+
+.game-end-screen h2 {
+    margin-bottom: 15px;
+    font-size: 2.5em;
+}
+
+.game-end-screen p {
+    margin-bottom: 25px;
+    font-size: 1.2em;
+}
+
+/* New style for score information */
+.game-end-screen .score-info {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #007bff; /* A distinct color for scores */
+}
+
+.game-end-screen .restart {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.game-end-screen .restart:hover {
+    background-color: #0056b3;
+}
+
+.start {
+    z-index: 2;
+    position: fixed;
+    height: 60vh;
+    width: 60vw;
+    top: 20vh;
+    left: 20vw;
+    background-color:burlywood ;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.win h2 {
+    margin-top:50px;
+}
+
+.startbtn {
+    background-color: #f4a261; /* soft orange tone to fit burlywood background */
+    color: white;
+    font-size: 1.5rem;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 30px;
+}
+
+.startbtn:hover {
+    background-color: #e76f51;
+    transform: scale(1.05);
+}
+
+.filter {
+filter: blur(4px);
+}
+
+.notificationModal .ant-modal-content {
+    background-color: burlywood; /* Set background color for the content area */
+    border-radius: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Optional: Add shadow for better visibility */
+}
+
+.notificationModal .modalClose {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.notificationModal .modalClose:hover {
+    background-color: #45a049;
+}
+
+.notificationModal .text-lg {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+button:disabled {
+    color: #000000;
+    background-color: #D3D3D3;
+}
+
+
+.reverse {
+    width: 10vw;
+    padding: 2vh;
+    font-size: 2vh;
+    border: 2px black solid;
+    background: #FFB703;
+    z-index: 10;
+    text-align: center;
+}
+
+
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.board-with-controls {
+    background-color: burlywood;
+    display: flex;
+    flex-direction: row;
+    height: 100px;
+}
+
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    width: 120px;
+    padding: 10px;
+    justify-content: center;
+}
+
+.left {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    left: 3.5vw;
+    bottom: 2.5vh;
+}
+
+
+.right {
+    position: absolute;
+    right: 3.5vw;
+    bottom: 7vh;
+}
+
+.restore {
+    width: 20px;
+    height: 20px
+}
+
+.gallery-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    touch-action: none;
+    user-select: none;
+    overflow: hidden;
+}
+
+.gallery-text {
+    font-size: 20px;
+    text-align: center;
+    padding: 1rem;
+    max-width: 90%;
+}
+
+.gallery-subtext {
+    margin-top: 1rem;
+    font-weight: normal;
+}
+
+.gallery-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+}
+
+.gallery-arrow {
+    font-size: 2.5rem;
+    height: 100%;
+    padding: 0 3rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.arrow-label {
+    font-size: 25px;
+    margin-top: 0.5rem; /* Space between arrow and label */
+}
+
+
+.gallery-image-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+}
+
+.gallery-image {
+    max-height: 80vh;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.gallery-page-number {
+    margin-top: 10px;
+    font-size: 20px;
+    text-align: center;
+}
+
+
+
